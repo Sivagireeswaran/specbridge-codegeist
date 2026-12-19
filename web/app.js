@@ -102,8 +102,18 @@ export function mount(api){
    finally{if(seq===serial){busy=false;approval();}}
  }
  function validate(){return confluencePage(el('pageUrl').value.trim(),new URL(issue.url).origin);}
- el('linked').addEventListener('change',()=>{el('pageUrl').value=el('linked').value;spec=null;update();});
- el('pageUrl').addEventListener('input',()=>{serial++;busy=false;el('fetchPage').disabled=false;spec=null;update();});
+ function invalidateSelection(){
+   serial++;
+   busy=false;
+   el('fetchPage').disabled=false;
+   spec=null;
+   update();
+ }
+ el('linked').addEventListener('change',()=>{
+   el('pageUrl').value=el('linked').value;
+   invalidateSelection();
+ });
+ el('pageUrl').addEventListener('input',invalidateSelection);
  el('excerpt').addEventListener('input',()=>{serial++;busy=false;el('fetchPage').disabled=false;if(spec?.kind==='manual'){spec=null;update();}});
  el('refresh').addEventListener('click',load);
  el('fetchPage').addEventListener('click',async()=>{
