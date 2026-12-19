@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SpecBridge</title><link rel="stylesheet" href="./style.css"></head>
+<body><main>
+<header><div class="mark">SB</div><div><p class="kicker">FROM ISSUE TO IMPLEMENTATION EVIDENCE</p><h1>SpecBridge</h1><p class="intro">Review Jira and Confluence together before handing work to an IDE agent. Bring evidence back after coding.</p></div></header>
+<p id="state" role="status" aria-live="polite">Loading…</p>
+<div id="workspace" hidden>
+<section aria-labelledby="source-title"><h2 id="source-title">1. Select the sources</h2>
+<p id="issue"></p><p id="queue" class="muted"></p><p id="issueWarn" class="muted"></p>
+<div class="actions"><label id="linkedBox" hidden>Linked Confluence pages<select id="linked"><option value="">Choose a linked page</option></select></label><label class="grow">Same-site Confluence page URL<input id="pageUrl" type="url" placeholder="https://your-site.atlassian.net/wiki/spaces/TEAM/pages/12345/Spec"></label><button id="fetchPage" type="button">Read selected page</button><button id="refresh" type="button">Refresh Jira</button></div>
+<details id="manualBox"><summary>Use a reviewer-supplied excerpt instead</summary><p class="muted">Paste only relevant, non-sensitive text from the selected page. This is not an authenticated Confluence read. Link the page and verify the excerpt before export.</p><label>Excerpt<textarea id="excerpt" rows="5"></textarea></label><button id="useManual" type="button">Apply excerpt</button></details>
+<div id="demoControls" class="actions" hidden><button id="demoConflict" type="button">Show conflict</button><button id="demoFixed" type="button">Use updated spec</button></div>
+<p id="doc"></p></section>
+<section aria-labelledby="review-title"><h2 id="review-title">2. Review readiness</h2><p id="verdict" class="verdict"></p><ul id="blockers"></ul><div id="conflicts"></div>
+<details><summary>Detected requirements and acceptance evidence</summary><ul id="requirements"></ul></details>
+<p class="muted">Checks cover structured bullets and a narrow set of numeric retry and timeout mismatches, not general semantic conflicts. Always open the linked sources and check what is missing.</p></section>
+<section aria-labelledby="ide-title"><h2 id="ide-title">3. Prepare a reviewed IDE handoff</h2>
+<label>Local repository folder<input id="repo" placeholder="D:\SIVA\your-repository" spellcheck="false"></label>
+<label class="check"><input type="checkbox" id="approved">I reviewed these sources and confirmed the intended repository and disclosure of the exported content.</label>
+<div class="actions"><button id="prepare" type="button" disabled>Prepare draft</button><button id="download" type="button" disabled>Download prompt file</button><a id="openIDE" role="button" hidden>Open VS Code agent draft</a><button id="copyBrief" type="button" disabled>Copy brief</button></div>
+<textarea id="brief" hidden readonly rows="8" aria-label="Reviewed implementation brief"></textarea>
+<p class="muted">SpecBridge does not run an agent. VS Code opens an unsent draft. Attach or paste the reviewed brief only after confirming your IDE account/workspace. Visual Studio and VS Code also support the downloaded file in <code>.github/prompts/</code>.</p></section>
+<section aria-labelledby="return-title"><h2 id="return-title">4. Review the implementation evidence</h2>
+<p class="muted">Enter the actual diff/PR and test evidence for each ID after coding. Status is set by you, not an automated inspection. Evidence stays in this panel session and resets if the sources are reloaded.</p>
+<div id="evidence"></div><p id="coverage" class="verdict"></p><button id="makeHandback" type="button" disabled>Generate Jira comment draft</button><button id="copyHandback" type="button" disabled>Copy comment draft</button>
+<textarea id="comment" hidden readonly rows="8" aria-label="Jira evidence comment draft"></textarea>
+</section></div><p class="foot">Read-only Atlassian permissions. Assignment events may queue metadata for opted-in sandbox mappings. No automatic agent starts, credential collection, external data fetches or repo writes.</p></main>
+<script type="module" src="./entry.js"></script></body></html>
